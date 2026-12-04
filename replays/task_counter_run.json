@@ -1,0 +1,157 @@
+{
+  "buddy": "Coach Tessa",
+  "case_id": "task_counter",
+  "task": "Investigate this program and explain the most important result to a beginner.",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "started_at": "2026-12-04T23:03:26+00:00",
+  "finished_at": "2026-12-04T23:03:38+00:00",
+  "status": "completed",
+  "message": "",
+  "error_kind": null,
+  "trace": [
+    {
+      "step": 1,
+      "kind": "tool",
+      "action": "inspect_case",
+      "reason": "I want to read the requirements, code, and tests first.",
+      "summary": "Read 4 requirements, 2 lines of source, and the supplied tests.",
+      "next": "Result sent back to Coach Tessa.",
+      "detail": {
+        "case_id": "task_counter",
+        "requirements": [
+          "Input is a list of dictionaries, each containing a boolean done field.",
+          "Return the number of tasks with done equal to True.",
+          "Return zero for an empty list.",
+          "A false done value must not be counted."
+        ],
+        "source_code": "def count_completed(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n",
+        "test_code": "from sample_code.task_counter import count_completed\n\n\ndef test_empty_task_list():\n    assert count_completed([]) == 0\n\n\ndef test_mixed_task_list():\n    tasks = [{\"done\": True}, {\"done\": False}, {\"done\": True}]\n    assert count_completed(tasks) == 2\n\n\ndef test_incomplete_tasks_not_counted():\n    assert count_completed([{\"done\": False}]) == 0\n"
+      },
+      "served_by": "claude-opus-5-5"
+    },
+    {
+      "step": 2,
+      "kind": "tool",
+      "action": "run_checks",
+      "reason": "Now I'll run the supplied tests to see the real results.",
+      "summary": "3 passed in 0.03s (exit code 0), outcome: all_passed",
+      "next": "Result sent back to Coach Tessa.",
+      "detail": {
+        "case_id": "task_counter",
+        "status": "passed",
+        "exit_code": 0,
+        "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+        "output": "...                                                                      [100%]\n3 passed in 0.03s\n",
+        "outcome": "all_passed",
+        "outcome_meaning": "Every supplied test passed. This doesn't prove the program is perfect."
+      },
+      "served_by": "claude-opus-5-5"
+    },
+    {
+      "step": 3,
+      "kind": "report",
+      "action": "submit_report",
+      "reason": "",
+      "summary": "Report accepted.",
+      "next": "Showing the final report.",
+      "detail": {
+        "case_and_requirement": "task_counter — \"Return the number of tasks with done equal to True.\"",
+        "main_finding": "All 3 supplied tests passed. They cover an empty list, a mixed list (2 of 3 tasks done gives 2), and a list with only one unfinished task (gives 0). For these examples, count_completed does what the requirements ask.",
+        "suggested_next_step": "Add one test: given a list where every task is done, like [{\"done\": True}, {\"done\": True}], when count_completed runs, then it should return 2.",
+        "change_type": "new_test",
+        "limitation": "Passing tests only show that these 3 examples work. Other inputs, such as a list where every task is done or a task with no \"done\" field, were not checked.",
+        "beginner_terms": [
+          {
+            "term": "test",
+            "meaning": "A small piece of code that runs your function with a set input and checks that the answer matches what you expect."
+          },
+          {
+            "term": "assert",
+            "meaning": "A line in a test that says what must be true; if it isn't, the test fails."
+          },
+          {
+            "term": "exit code",
+            "meaning": "A number a program gives back when it finishes; 0 here means every test passed."
+          }
+        ],
+        "coach_note": "The scoreboard shows 3 for 3, so nice work! Add one more test to cover a case the current ones miss.",
+        "observed": {
+          "status": "all_passed",
+          "status_meaning": "Every supplied test passed. This doesn't prove the program is perfect.",
+          "exit_code": 0,
+          "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+          "summary": "3 passed in 0.03s",
+          "excerpt": "3 passed in 0.03s",
+          "excerpt_source": "coach"
+        }
+      },
+      "served_by": "claude-opus-5-5"
+    }
+  ],
+  "evidence": {
+    "inspect_case": {
+      "case_id": "task_counter",
+      "requirements": [
+        "Input is a list of dictionaries, each containing a boolean done field.",
+        "Return the number of tasks with done equal to True.",
+        "Return zero for an empty list.",
+        "A false done value must not be counted."
+      ],
+      "source_code": "def count_completed(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n",
+      "test_code": "from sample_code.task_counter import count_completed\n\n\ndef test_empty_task_list():\n    assert count_completed([]) == 0\n\n\ndef test_mixed_task_list():\n    tasks = [{\"done\": True}, {\"done\": False}, {\"done\": True}]\n    assert count_completed(tasks) == 2\n\n\ndef test_incomplete_tasks_not_counted():\n    assert count_completed([{\"done\": False}]) == 0\n"
+    },
+    "run_checks": {
+      "case_id": "task_counter",
+      "status": "passed",
+      "exit_code": 0,
+      "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+      "output": "...                                                                      [100%]\n3 passed in 0.03s\n",
+      "outcome": "all_passed",
+      "outcome_meaning": "Every supplied test passed. This doesn't prove the program is perfect."
+    }
+  },
+  "report": {
+    "case_and_requirement": "task_counter — \"Return the number of tasks with done equal to True.\"",
+    "main_finding": "All 3 supplied tests passed. They cover an empty list, a mixed list (2 of 3 tasks done gives 2), and a list with only one unfinished task (gives 0). For these examples, count_completed does what the requirements ask.",
+    "suggested_next_step": "Add one test: given a list where every task is done, like [{\"done\": True}, {\"done\": True}], when count_completed runs, then it should return 2.",
+    "change_type": "new_test",
+    "limitation": "Passing tests only show that these 3 examples work. Other inputs, such as a list where every task is done or a task with no \"done\" field, were not checked.",
+    "beginner_terms": [
+      {
+        "term": "test",
+        "meaning": "A small piece of code that runs your function with a set input and checks that the answer matches what you expect."
+      },
+      {
+        "term": "assert",
+        "meaning": "A line in a test that says what must be true; if it isn't, the test fails."
+      },
+      {
+        "term": "exit code",
+        "meaning": "A number a program gives back when it finishes; 0 here means every test passed."
+      }
+    ],
+    "coach_note": "The scoreboard shows 3 for 3, so nice work! Add one more test to cover a case the current ones miss.",
+    "observed": {
+      "status": "all_passed",
+      "status_meaning": "Every supplied test passed. This doesn't prove the program is perfect.",
+      "exit_code": 0,
+      "command": "python -m pytest -q tests/test_task_counter.py --tb=short",
+      "summary": "3 passed in 0.03s",
+      "excerpt": "3 passed in 0.03s",
+      "excerpt_source": "coach"
+    }
+  },
+  "counts": {
+    "model_calls": 3,
+    "tool_runs": 2
+  },
+  "usage": {
+    "input_tokens": 10206,
+    "output_tokens": 779
+  },
+  "limits": {
+    "max_model_calls": 5,
+    "max_tool_runs": 4
+  }
+}

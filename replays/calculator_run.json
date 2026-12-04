@@ -1,0 +1,159 @@
+{
+  "buddy": "Coach Tessa",
+  "case_id": "calculator",
+  "task": "Investigate this program and explain the most important result to a beginner.",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "started_at": "2026-12-04T23:10:26+00:00",
+  "finished_at": "2026-12-04T23:10:41+00:00",
+  "status": "completed",
+  "message": "",
+  "error_kind": null,
+  "trace": [
+    {
+      "step": 1,
+      "kind": "tool",
+      "action": "inspect_case",
+      "reason": "Read the requirements, code, and tests first.",
+      "summary": "Read 5 requirements, 18 lines of source, and the supplied tests.",
+      "next": "Result sent back to Coach Tessa.",
+      "detail": {
+        "case_id": "calculator",
+        "requirements": [
+          "add, subtract, and multiply return the normal mathematical result.",
+          "divide returns the mathematical quotient, including fractional results.",
+          "divide(7, 2) must return 3.5; divide(8, 2) must return 4.",
+          "Division by zero raises CalculationError.",
+          "An invalid operation must not prevent the next valid operation from working."
+        ],
+        "source_code": "class CalculationError(ValueError):\n    pass\n\n\nclass Calculator:\n    def add(self, a, b):\n        return a + b\n\n    def subtract(self, a, b):\n        return a - b\n\n    def multiply(self, a, b):\n        return a * b\n\n    def divide(self, a, b):\n        if b == 0:\n            raise CalculationError(\"Cannot divide by zero\")\n        return a // b\n",
+        "test_code": "import pytest\nfrom sample_code.calculator import Calculator, CalculationError\n\n\ndef test_addition():\n    # Arrange: choose the input values and the expected result.\n    calculator = Calculator()\n    # Act: call the operation.\n    actual = calculator.add(2, 3)\n    # Assert: compare the actual result with the requirement.\n    assert actual == 5\n\n\ndef test_negative_subtraction():\n    calculator = Calculator()\n    assert calculator.subtract(2, 5) == -3\n\n\ndef test_negative_multiplication():\n    calculator = Calculator()\n    assert calculator.multiply(-3, 4) == -12\n\n\ndef test_whole_number_division():\n    calculator = Calculator()\n    assert calculator.divide(8, 2) == 4\n\n\ndef test_fractional_division():\n    calculator = Calculator()\n    assert calculator.divide(7, 2) == 3.5\n\n\ndef test_division_by_zero():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n\n\ndef test_valid_operation_after_error():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n    assert calculator.add(2, 3) == 5\n"
+      },
+      "served_by": "claude-opus-5-5"
+    },
+    {
+      "step": 2,
+      "kind": "tool",
+      "action": "run_checks",
+      "reason": "Run the supplied tests to see the real scoreboard.",
+      "summary": "1 failed, 6 passed in 0.12s (exit code 1), outcome: some_failed",
+      "next": "Result sent back to Coach Tessa.",
+      "detail": {
+        "case_id": "calculator",
+        "status": "not_passed",
+        "exit_code": 1,
+        "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+        "output": "....F..                                                                  [100%]\n================================== FAILURES ===================================\n__________________________ test_fractional_division ___________________________\ntests\\test_calculator.py:31: in test_fractional_division\n    assert calculator.divide(7, 2) == 3.5\nE   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nE    +    where divide = <sample_code.calculator.Calculator object at 0x000001DD12494FC0>.divide\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.12s\n",
+        "outcome": "some_failed",
+        "outcome_meaning": "The tests ran and at least one failed."
+      },
+      "served_by": "claude-opus-5-5"
+    },
+    {
+      "step": 3,
+      "kind": "report",
+      "action": "submit_report",
+      "reason": "",
+      "summary": "Report accepted.",
+      "next": "Showing the final report.",
+      "detail": {
+        "case_and_requirement": "Case: calculator. Requirement: \"divide(7, 2) must return 3.5; divide(8, 2) must return 4.\"",
+        "main_finding": "6 tests passed and 1 failed. The failing test, test_fractional_division, expected divide(7, 2) to give 3.5, but it gave 3. In the source, divide uses `a // b`, which is whole-number division and drops the fraction. The requirement asks for the fractional result.",
+        "suggested_next_step": "You could change the last line of divide to `return a / b` (normal division) so it returns 3.5. Then run the tests again to make sure all 7 pass, including divide(8, 2) == 4. Whether to make this change is your call.",
+        "change_type": "behavior_change",
+        "limitation": "I only ran the 7 supplied tests. Inputs they don't cover, like negative numbers in divide, weren't checked.",
+        "beginner_terms": [
+          {
+            "term": "test",
+            "meaning": "A small piece of code that runs your program with known inputs and checks that the result matches what's expected."
+          },
+          {
+            "term": "assertion",
+            "meaning": "A line that says 'this must be true'. If it isn't, the test fails and shows the two values it compared."
+          },
+          {
+            "term": "floor division (//)",
+            "meaning": "A Python operator that divides and then rounds down to a whole number, so 7 // 2 gives 3."
+          }
+        ],
+        "coach_note": "Six out of seven on the scoreboard is a strong start, and the one miss comes down to a single character you can fix!",
+        "observed": {
+          "status": "some_failed",
+          "status_meaning": "The tests ran and at least one failed.",
+          "exit_code": 1,
+          "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+          "summary": "1 failed, 6 passed in 0.12s",
+          "excerpt": "E   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.12s",
+          "excerpt_source": "coach"
+        }
+      },
+      "served_by": "claude-opus-5-5"
+    }
+  ],
+  "evidence": {
+    "inspect_case": {
+      "case_id": "calculator",
+      "requirements": [
+        "add, subtract, and multiply return the normal mathematical result.",
+        "divide returns the mathematical quotient, including fractional results.",
+        "divide(7, 2) must return 3.5; divide(8, 2) must return 4.",
+        "Division by zero raises CalculationError.",
+        "An invalid operation must not prevent the next valid operation from working."
+      ],
+      "source_code": "class CalculationError(ValueError):\n    pass\n\n\nclass Calculator:\n    def add(self, a, b):\n        return a + b\n\n    def subtract(self, a, b):\n        return a - b\n\n    def multiply(self, a, b):\n        return a * b\n\n    def divide(self, a, b):\n        if b == 0:\n            raise CalculationError(\"Cannot divide by zero\")\n        return a // b\n",
+      "test_code": "import pytest\nfrom sample_code.calculator import Calculator, CalculationError\n\n\ndef test_addition():\n    # Arrange: choose the input values and the expected result.\n    calculator = Calculator()\n    # Act: call the operation.\n    actual = calculator.add(2, 3)\n    # Assert: compare the actual result with the requirement.\n    assert actual == 5\n\n\ndef test_negative_subtraction():\n    calculator = Calculator()\n    assert calculator.subtract(2, 5) == -3\n\n\ndef test_negative_multiplication():\n    calculator = Calculator()\n    assert calculator.multiply(-3, 4) == -12\n\n\ndef test_whole_number_division():\n    calculator = Calculator()\n    assert calculator.divide(8, 2) == 4\n\n\ndef test_fractional_division():\n    calculator = Calculator()\n    assert calculator.divide(7, 2) == 3.5\n\n\ndef test_division_by_zero():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n\n\ndef test_valid_operation_after_error():\n    calculator = Calculator()\n    with pytest.raises(CalculationError):\n        calculator.divide(5, 0)\n    assert calculator.add(2, 3) == 5\n"
+    },
+    "run_checks": {
+      "case_id": "calculator",
+      "status": "not_passed",
+      "exit_code": 1,
+      "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+      "output": "....F..                                                                  [100%]\n================================== FAILURES ===================================\n__________________________ test_fractional_division ___________________________\ntests\\test_calculator.py:31: in test_fractional_division\n    assert calculator.divide(7, 2) == 3.5\nE   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nE    +    where divide = <sample_code.calculator.Calculator object at 0x000001DD12494FC0>.divide\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.12s\n",
+      "outcome": "some_failed",
+      "outcome_meaning": "The tests ran and at least one failed."
+    }
+  },
+  "report": {
+    "case_and_requirement": "Case: calculator. Requirement: \"divide(7, 2) must return 3.5; divide(8, 2) must return 4.\"",
+    "main_finding": "6 tests passed and 1 failed. The failing test, test_fractional_division, expected divide(7, 2) to give 3.5, but it gave 3. In the source, divide uses `a // b`, which is whole-number division and drops the fraction. The requirement asks for the fractional result.",
+    "suggested_next_step": "You could change the last line of divide to `return a / b` (normal division) so it returns 3.5. Then run the tests again to make sure all 7 pass, including divide(8, 2) == 4. Whether to make this change is your call.",
+    "change_type": "behavior_change",
+    "limitation": "I only ran the 7 supplied tests. Inputs they don't cover, like negative numbers in divide, weren't checked.",
+    "beginner_terms": [
+      {
+        "term": "test",
+        "meaning": "A small piece of code that runs your program with known inputs and checks that the result matches what's expected."
+      },
+      {
+        "term": "assertion",
+        "meaning": "A line that says 'this must be true'. If it isn't, the test fails and shows the two values it compared."
+      },
+      {
+        "term": "floor division (//)",
+        "meaning": "A Python operator that divides and then rounds down to a whole number, so 7 // 2 gives 3."
+      }
+    ],
+    "coach_note": "Six out of seven on the scoreboard is a strong start, and the one miss comes down to a single character you can fix!",
+    "observed": {
+      "status": "some_failed",
+      "status_meaning": "The tests ran and at least one failed.",
+      "exit_code": 1,
+      "command": "python -m pytest -q tests/test_calculator.py --tb=short",
+      "summary": "1 failed, 6 passed in 0.12s",
+      "excerpt": "E   assert 3 == 3.5\nE    +  where 3 = divide(7, 2)\nFAILED tests/test_calculator.py::test_fractional_division - assert 3 == 3.5\n1 failed, 6 passed in 0.12s",
+      "excerpt_source": "coach"
+    }
+  },
+  "counts": {
+    "model_calls": 3,
+    "tool_runs": 2
+  },
+  "usage": {
+    "input_tokens": 11345,
+    "output_tokens": 927
+  },
+  "limits": {
+    "max_model_calls": 5,
+    "max_tool_runs": 4
+  }
+}
