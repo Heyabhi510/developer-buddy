@@ -121,6 +121,12 @@ def clear_result():
     st.session_state.result = None
 
 
+def change_case():
+    # A request typed for one example shouldn't carry over to the next (classmate feedback).
+    st.session_state.task = DEFAULT_TASK
+    clear_result()
+
+
 def reset():
     st.session_state.case_id = "calculator"
     st.session_state.task = DEFAULT_TASK
@@ -389,7 +395,7 @@ def live_panel(settings, outage_test):
         CASE_ORDER,
         key="case_id",
         format_func=CASE_LABELS.get,
-        on_change=clear_result,
+        on_change=change_case,
     )
     with st.expander("📄 Read this example's written requirements"):
         for rule in CASES[st.session_state.case_id]["rules"]:

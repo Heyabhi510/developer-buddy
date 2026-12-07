@@ -105,6 +105,12 @@ def test_switching_case_never_shows_the_old_evidence(app):
     assert "3 == 3.5" not in text
 
 
+def test_switching_case_restores_default_request(app):
+    app.text_area[0].set_value("Suggest one next test").run()
+    app.selectbox[0].set_value("task_counter").run()
+    assert app.text_area[0].value == agent.DEFAULT_TASK
+
+
 def test_reset_restores_defaults(app):
     app.selectbox[0].set_value("task_counter").run()
     app.text_area[0].set_value("Suggest one next test").run()
