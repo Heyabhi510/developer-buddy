@@ -35,7 +35,7 @@ CASE_ORDER = ["calculator", "task_counter", "average"]
 CASE_LABELS = {
     "calculator": "calculator: a small Calculator class",
     "task_counter": "task_counter: counts finished tasks",
-    "average": "average: averages a list of numbers (optional extra)",
+    "average": "average: averages a list of numbers",
 }
 LIVE_MODE = "Ask Coach Tessa (live)"
 REPLAY_MODE = "Replay a saved run"
