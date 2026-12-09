@@ -1,4 +1,4 @@
-# Build Your Developer Buddy — Student Starter
+# Build Your Developer Buddy - Student Starter
 
 Open **Assignment.docx** for the complete assignment description. The same text is in **ASSIGNMENT.md**. Start here; the source examples alone are not the assignment.
 
